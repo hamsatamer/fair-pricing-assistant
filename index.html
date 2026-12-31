@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مساعد التسعير العادل</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;margin:0;padding:82px 18px 28px 122px;color:#eef2f7;background:#07111f;background-image:radial-gradient(circle at 85% 0%,rgba(20,184,166,.28),transparent 34%),radial-gradient(circle at 10% 90%,rgba(245,197,66,.18),transparent 32%);min-height:100vh}
+nav{position:fixed;top:0;right:0;left:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 22px;background:rgba(7,17,31,.92);border-bottom:1px solid rgba(255,255,255,.14)}
+.logo{font-size:20px;font-weight:bold}.logo span{color:#f5c542}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links button{width:auto;margin:0;padding:9px 16px;font-size:14px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
+#hello{color:#f5c542;font-size:14px}
+.wrap{max-width:1180px;margin:auto}
+.hero{text-align:center;padding:18px 10px 24px}
+.hero h1{font-size:42px;margin:0}.hero h1 span{color:#f5c542}
+.hero p{color:#b8c4d4;font-size:17px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.panel{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px;box-shadow:0 22px 55px rgba(0,0,0,.35)}
+.panel h2{margin:0 0 18px;font-size:21px}
+.panel h3{margin:22px 0 12px;color:#f5c542;font-size:16px}
+.guide{margin-bottom:20px;line-height:1.9}
+.guide summary{cursor:pointer;font-size:18px;font-weight:bold;color:#f5c542}
+.guide b{color:#2dd4bf}.guide a{color:#2dd4bf;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+label{display:block;margin-bottom:6px;font-size:14px;color:#e2e8f0;font-weight:bold}
+.hint{font-size:13px;color:#b6c6da;margin-top:6px;line-height:1.7}
+.error{font-size:13px;color:#fca5a5;margin-top:6px;min-height:18px;line-height:1.6}
+.success{color:#5eead4}
+input,textarea{width:100%;padding:13px 14px;font-size:16px;color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;outline:none;font-family:Tahoma,Arial,sans-serif}
+input:focus,textarea:focus{border-color:#14b8a6;box-shadow:0 0 0 4px rgba(20,184,166,.18)}
+input.bad{border-color:#f87171}input.good{border-color:#2dd4bf}
+.strengthBg{height:8px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin-top:8px}
+#strengthBar{height:100%;width:0;background:#f87171;transition:.35s}
+button{width:100%;padding:15px;margin-top:14px;border:0;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;background:#f5c542;color:#1c1603}
+.secondary{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.teal{background:#14b8a6;color:#04211d}
+.pink{background:#ec4899;color:#fff}
+.danger{background:rgba(239,68,68,.16);color:#fecaca;border:1px solid rgba(248,113,113,.45)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.tabs button{margin:0;background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.tabs button.active{background:#f5c542;color:#1c1603}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.13);border-radius:17px;padding:17px}
+.card small{color:#aebccb;display:block;margin-bottom:7px}
+.card b{font-size:24px}.gold{color:#f5c542}.tealText{color:#2dd4bf}.redText{color:#fca5a5}
+.note{margin-top:14px;padding:15px;border-radius:15px;background:rgba(20,184,166,.13);border:1px solid rgba(45,212,191,.35);line-height:1.9}
+.warn{background:rgba(239,68,68,.15);border-color:rgba(248,113,113,.5)}
+.verdict{margin-top:14px;padding:17px;border-radius:15px;font-size:17px;font-weight:bold;line-height:1.8;background:rgba(245,197,66,.14);border:1px solid rgba(245,197,66,.5)}
+.rozieBox{margin-top:14px;padding:17px;border-radius:15px;line-height:1.9;background:rgba(236,72,153,.13);border:1px solid rgba(244,114,182,.5)}
+.rozieBox b{color:#f9a8d4}
+.rozieAnswer{margin-top:12px;padding:14px;border-radius:13px;background:rgba(0,0,0,.28);line-height:1.9;display:none}
+.chart{margin-top:20px}
+.row{display:grid;grid-template-columns:92px 1fr 76px;gap:10px;align-items:center;margin:11px 0;font-size:13px}
+.barBg{height:15px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#14b8a6,#f5c542);transition:width .8s}
+.history{margin-top:20px}
+.tableWrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:860px}
+th,td{padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.12);text-align:right;white-space:nowrap}
+th{color:#f5c542;font-size:13px}
+.del{width:auto;margin:0;padding:7px 12px;font-size:13px;border-radius:999px;background:rgba(239,68,68,.18);color:#fecaca;border:1px solid rgba(248,113,113,.45)}
+.empty{text-align:center;color:#aebccb;padding:24px}
+.historyBtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.68);padding:18px;overflow-y:auto}
+.modalBox{max-width:480px;margin:4vh auto;padding:25px;border-radius:22px;background:#0c1a2c;border:1px solid rgba(255,255,255,.2);line-height:1.7}
+.modalBox h2{text-align:center;margin-top:0}
+.field{margin-bottom:14px}
+#rozieLoader{position:fixed;inset:0;z-index:60;background:rgba(7,17,31,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:20px}
+#rozieLoader .heart{font-size:48px;animation:rozieFloat 1s ease-in-out infinite}
+.loadBar{width:230px;height:8px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}
+#loadFill{height:100%;width:0;background:#ec4899;transition:width .3s}
+#rozieLane{position:fixed;left:8px;top:104px;width:108px;z-index:25;text-align:center;pointer-events:none}
+#rozieBubble{pointer-events:auto;background:#fff;color:#831843;border-radius:15px;padding:8px 9px;font-size:12px;font-weight:bold;line-height:1.65;box-shadow:0 14px 35px rgba(0,0,0,.4);margin-bottom:14px;position:relative}
+#rozieBubble:after{content:"";position:absolute;bottom:-7px;left:45px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+#rozieStage{pointer-events:auto;cursor:pointer;perspective:650px;height:118px}
+#rozieFloat{animation:rozieFloat 2.6s ease-in-out infinite}
+@keyframes rozieFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+#rozieBody{width:88px;height:88px;margin:auto;border-radius:50%;position:relative;transform-style:preserve-3d;transition:transform .25s ease-out;background:radial-gradient(circle at 30% 24%,#ffd6e8 0,#ff8fbf 28%,#f43f8e 62%,#c2185b 100%);box-shadow:inset -16px -18px 26px rgba(120,10,55,.5),inset 10px 12px 20px rgba(255,255,255,.4),0 20px 28px rgba(0,0,0,.42)}
+#rozieBow{position:absolute;top:-14px;left:-4px;font-size:34px;transform:rotate(-18deg);filter:drop-shadow(0 4px 4px rgba(0,0,0,.35));z-index:3}
+.rozieBrow{position:absolute;top:24px;width:20px;height:7px;border-top:3px solid #7f1d3f;border-radius:50%;transition:.2s}
+.rozieBrow.right{right:20px;transform:rotate(-6deg)}
+.rozieBrow.left{left:20px;transform:rotate(6deg)}
+.worried .rozieBrow.right{transform:rotate(18deg)}
+.worried .rozieBrow.left{transform:rotate(-18deg)}
+.surprised .rozieBrow{top:18px}
+.rozieEye{position:absolute;top:31px;width:24px;height:29px;background:#fff;border-radius:50%;overflow:hidden;box-shadow:inset 0 -4px 6px rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.2)}
+.rozieEye.right{right:18px}.rozieEye.left{left:18px}
+.rozieEye:before{content:"";position:absolute;top:-2px;left:2px;right:2px;height:9px;border-top:4px solid #1f2937;border-radius:50%;z-index:2}
+.roziePupil{position:absolute;top:8px;left:6px;width:13px;height:16px;background:radial-gradient(circle at 38% 32%,#6b4a2f 0,#1f2937 55%);border-radius:50%;transition:transform .12s}
+.roziePupil:after{content:"";position:absolute;top:3px;left:3px;width:5px;height:5px;background:#fff;border-radius:50%}
+.blink .rozieEye{height:4px;top:44px}
+.rozieCheek{position:absolute;top:59px;width:17px;height:10px;background:rgba(225,29,72,.65);border-radius:50%;filter:blur(1.5px)}
+.rozieCheek.right{right:7px}.rozieCheek.left{left:7px}
+#rozieMouth{position:absolute;top:60px;left:50%;width:20px;height:11px;margin-left:-10px;border-bottom:4px solid #7f1d3f;border-radius:50%;transition:.18s}
+.talking #rozieMouth{height:16px;background:#7f1d3f;border:0;border-radius:50%;animation:rozieTalk .28s ease-in-out infinite alternate}
+@keyframes rozieTalk{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}
+.worried #rozieMouth{border-bottom:0;border-top:4px solid #7f1d3f;top:70px}
+.surprised #rozieMouth{width:14px;height:18px;margin-left:-7px;background:#7f1d3f;border:0;border-radius:50%}
+.happy #rozieMouth{height:16px;width:26px;margin-left:-13px}
+#rozieShadow{width:60px;height:12px;margin:9px auto 0;background:rgba(0,0,0,.45);border-radius:50%;filter:blur(5px);animation:rozieShadow 2.6s ease-in-out infinite}
+@keyframes rozieShadow{0%,100%{transform:scaleX(1);opacity:.55}50%{transform:scaleX(.72);opacity:.3}}
+#rozieVoiceBtn{pointer-events:auto;width:auto;margin:4px auto 0;padding:7px 13px;font-size:13px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr}.hero h1{font-size:31px}body{padding:118px 14px 118px}
+#hello{display:none}
+#rozieLane{left:8px;top:auto;bottom:8px;width:92px}
+#rozieBubble{font-size:11px;padding:7px}
+#rozieBody{width:68px;height:68px}
+.rozieEye{top:23px;width:19px;height:23px}.rozieEye.right{right:14px}.rozieEye.left{left:14px}
+.rozieBrow{top:18px;width:16px}.rozieBrow.right{right:16px}.rozieBrow.left{left:16px}
+#rozieMouth{top:46px}.rozieCheek{top:45px}
+#rozieBow{font-size:27px;top:-11px}
+}
+@media(max-width:520px){.grid,.cards,.historyBtns{grid-template-columns:1fr}.panel{padding:19px}}
+</style>
+</head>
+<body>
+<div id="rozieLoader">
+<div class="heart">🎀</div>
+<div id="loadText">ثواني، ROZIE بتجهز صوتها...</div>
+<div class="loadBar"><div id="loadFill"></div></div>
+<div id="loadPct">0%</div>
+</div>
+<audio id="rozieVoice" preload="auto"></audio>
+<nav>
+<div class="logo">مساعد <span>التسعير العادل</span></div>
+<div id="hello"></div>
+<div class="links">
+<button onclick="openModal('accountModal')">تسجيل / دخول</button>
+<button onclick="openModal('ownersModal')">أصحاب الموقع</button>
+<button onclick="openModal('supportModal')">الدعم</button>
+</div>
+</nav>
+<div id="rozieLane">
+<div id="rozieBubble">أهلاً، أنا ROZIE، دوس أي دوسة عشان تسمع صوتي</div>
+<div id="rozieStage" onclick="rozieClicked()" title="ROZIE">
+<div id="rozieFloat">
+<div id="rozieBody">
+<div id="rozieBow">🎀</div>
+<div class="rozieBrow right"></div><div class="rozieBrow left"></div>
+<div class="rozieEye right"><div class="roziePupil"></div></div>
+<div class="rozieEye left"><div class="roziePupil"></div></div>
+<div class="rozieCheek right"></div><div class="rozieCheek left"></div>
+<div id="rozieMouth"></div>
+</div>
+<div id="rozieShadow"></div>
+</div>
+</div>
+<button id="rozieVoiceBtn" onclick="togglerozieVoice()">🔊 صوت ROZIE</button>
+</div>
+<div class="wrap">
+<section class="hero">
+<h1>سعّر منتجك <span>بعقل وعدل</span></h1>
+<p>احسب تكلفتك الحقيقية وربحك وسعر الجملة والباقة ونقطة التعادل</p>
+</section>
+<details class="panel guide">
+<summary>أول مرة تسعّر؟ دوس هنا وهنشرح لك كل كلمة ببساطة</summary>
+<p><b>الخطوات:</b> 1) اكتب اسم المنتج وتكلفته، 2) اكتب مصاريف البيع، ولو حاجة مش عندك اكتب 0، 3) اكتب هامش الربح وسعر المنافس، 4) دوس احسب التسعير، 5) لو عجبك السعر دوس حفظ في السجل.</p>
+<p><b>هامش الربح:</b> المكسب اللي عايز تزوده فوق تكلفتك. لو التكلفة 100 والهامش 35% يبقى السعر 135 قبل العمولات.</p>
+<p><b>نقطة التعادل:</b> عدد القطع اللي لازم تبيعها في الشهر عشان تغطي مصاريفك الثابتة بس، من غير مكسب ولا خسارة. أي قطعة بعدها مكسب.</p>
+<p><b>أوعى تنزل عن:</b> أقل سعر ممكن تبيع بيه من غير ما تخسر في القطعة. الخصم اللي ينزلك تحته خسارة على طول.</p>
+<p><b>الهالك:</b> الخامات اللي بتبوظ أو المنتجات اللي بترجع. لو من كل 10 قطع واحدة بتبوظ يبقى الهالك 10%.</p>
+<p><b>سعر الجملة:</b> سعر أقل من الفردي للي هيشتري كمية ويبيع هو، ولسه بيكسبك بس أقل.</p>
+<p><b>الباقة:</b> كذا قطعة مع بعض بسعر أقل شوية، عشان الزبون يشتري أكتر مرة واحدة.</p>
+<p><a href="#" onclick="downloadTemplate();return false;">نزّل ملف Excel جاهز من هنا</a>، املاه بالأرقام، وبعدين ارفعه هنا والموقع هيحط كل رقم في خانته:</p>
+<input type="file" id="templateFile" accept=".csv" onchange="importTemplate(this)">
+<div class="hint">الملف اللي هينزل فيه صف عناوين وصف أرقام جاهز، غيّر الأرقام بس ومتغيرش العناوين ولا ترتيبها</div>
+</details>
+<div class="layout">
+<section class="panel">
+<h2>بيانات المنتج</h2>
+<div class="grid">
+<div class="full"><label>اسم المنتج</label><input id="name"><div class="hint">اكتب اسم منتجك انت</div></div>
+<div><label>تكلفة الخامات (جنيه)</label><input id="raw" type="number"><div class="hint">كل الخامات اللي دخلت في القطعة الواحدة</div></div>
+<div><label>تكلفة التغليف (جنيه)</label><input id="pack" type="number"><div class="hint">علبة وكيس وكارت وشريط، للقطعة الواحدة</div></div>
+<div><label>تكلفة الوقت / العمالة</label><input id="labor" type="number"><div class="hint">متحسبش وقتك ببلاش، حط له تمن</div></div>
+<div><label>نسبة الهالك (%)</label><input id="waste" type="number"><div class="hint">خامات بتبوظ أو منتجات بترجع، لو مفيش اكتب 0</div></div>
+</div>
+<h3>مصاريف البيع</h3>
+<div class="grid">
+<div><label>الشحن على الطلب (جنيه)</label><input id="shipping" type="number"><div class="hint">اللي انت بتدفعه، لو الزبون بيدفع الشحن اكتب 0</div></div>
+<div><label>عمولة المنصة والدفع (%)</label><input id="commission" type="number"><div class="hint">عمولة الموقع أو الدفع عند الاستلام، لو مفيش اكتب 0</div></div>
+<div><label>تكلفة الإعلان على الطلب</label><input id="adCost" type="number"><div class="hint">صرفت إعلانات كام وقسمها على عدد الطلبات، لو مفيش اكتب 0</div></div>
+<div><label>مصاريف ثابتة شهرية</label><input id="fixed" type="number"><div class="hint">إيجار وإعلانات ونت وكهربا في الشهر، لو مفيش اكتب 0</div></div>
+</div>
+<h3>السوق والهدف</h3>
+<div class="grid">
+<div><label>هامش الربح المستهدف (%)</label><input id="margin" type="number"><div class="hint">غالبًا من 25% لـ 50% للمشاريع المنزلية</div></div>
+<div><label>سعر المنافس (جنيه)</label><input id="competitor" type="number"><div class="hint">نفس المنتج بيتباع بكام بره، لو متعرفش اكتب 0</div></div>
+<div><label>محاكاة خصم (%)</label><input id="discount" type="number"><div class="hint">جرّب الخصم هنا قبل ما تعلنه، لو مفيش اكتب 0</div></div>
+<div><label>عدد القطع في الباقة</label><input id="bundle" type="number"><div class="hint">أقل حاجة قطعتين، والباقة عليها خصم 10%</div></div>
+<div class="full"><label>متوقع تبيع كام قطعة في الشهر؟</label><input id="monthlyQty" type="number"><div class="hint">عشان نحسب لك مكسب الشهر كله، مش القطعة بس</div></div>
+</div>
+<div class="error" id="formError"></div>
+<button onclick="calc()">احسب التسعير</button>
+<button class="teal" onclick="saveToHistory()">حفظ في السجل</button>
+</section>
+<section class="panel">
+<h2 id="reportTitle">نتيجة التسعير</h2>
+<div class="cards">
+<div class="card"><small>التكلفة الحقيقية للوحدة</small><b id="rUnit">—</b></div>
+<div class="card"><small>سعر البيع الفردي</small><b class="gold" id="rSolo">—</b></div>
+<div class="card"><small>أوعى تنزل عن</small><b class="redText" id="rMin">—</b></div>
+<div class="card"><small>سعر الباقة</small><b class="tealText" id="rBundle">—</b></div>
+<div class="card"><small>سعر الجملة</small><b id="rWholesale">—</b></div>
+<div class="card"><small>صافي ربح القطعة</small><b class="tealText" id="rProfit">—</b></div>
+<div class="card"><small>نقطة التعادل شهريًا</small><b class="gold" id="rBreak">—</b></div>
+<div class="card"><small>صافي مكسب الشهر</small><b id="rMonthly">—</b></div>
+</div>
+<div class="verdict" id="rVerdict">املا بيانات منتجك ودوس احسب التسعير، وهنقولك السعر ده كويس ولا ضعيف ولا خطر.</div>
+<div class="rozieBox" id="rozieAskBox">
+<b>اسأل ROZIE</b>
+<div style="margin-top:8px">دوس عليها وهي بتطير على الجنب، أو اسألها هنا عن الخصم أو المنافس أو الجملة أو مكسب الشهر.</div>
+<div style="margin-top:14px">
+<label>سؤالك لـ ROZIE</label>
+<input id="rozieQuestion">
+<div class="hint">اسألها زي: أعمل خصم؟ سعري غالي؟ أكسب كام؟ أبيع جملة؟</div>
+<button class="pink" onclick="askrozie()">اسأل ROZIE</button>
+<div class="rozieAnswer" id="rozieAnswer"></div>
+</div>
+</div>
+<div class="note" id="rNote">هنا هيظهر تحليل الخصم وسعر المنافس والنصايح على حسب أرقامك.</div>
+<div class="chart">
+<div class="row"><span>التكلفة</span><div class="barBg"><div class="bar" id="bUnit"></div></div><span id="vUnit"></span></div>
+<div class="row"><span>الحد الأدنى</span><div class="barBg"><div class="bar" id="bMin"></div></div><span id="vMin"></span></div>
+<div class="row"><span>الجملة</span><div class="barBg"><div class="bar" id="bWholesale"></div></div><span id="vWholesale"></span></div>
+<div class="row"><span>الفردي</span><div class="barBg"><div class="bar" id="bSolo"></div></div><span id="vSolo"></span></div>
+</div>
+</section>
+</div>
+<section class="panel history">
+<h2>سجل منتجاتي <span id="historyCount" class="gold"></span></h2>
+<div class="hint" id="historyOwner"></div>
+<div class="tableWrap">
+<table>
+<thead><tr><th>المنتج</th><th>التكلفة</th><th>الفردي</th><th>أوعى تنزل عن</th><th>الباقة</th><th>الجملة</th><th>ربح القطعة</th><th>مكسب الشهر</th><th></th></tr></thead>
+<tbody id="historyBody"></tbody>
+</table>
+<div class="empty" id="historyEmpty">لسه مفيش منتجات محفوظة، احسب منتج ودوس حفظ في السجل</div>
+</div>
+<div class="historyBtns">
+<button class="secondary" onclick="downloadHistory()">تنزيل السجل كله Excel / CSV</button>
+<button class="danger" onclick="clearHistory()">مسح السجل كله</button>
+</div>
+</section>
+</div>
+<div class="modal" id="accountModal"><div class="modalBox">
+<h2>حسابك</h2>
+<div class="tabs">
+<button id="tabSignup" class="active" onclick="showAuth('signup')">إنشاء حساب</button>
+<button id="tabLogin" onclick="showAuth('login')">تسجيل دخول</button>
+</div>
+<div id="signupBox">
+<div class="field"><label>اسم المستخدم الأساسي</label><input id="suUser" oninput="checkUsername()"><div class="hint">من 3 لـ 20 حرف، حروف إنجليزي وأرقام و _ بس، من غير مسافات، وده الاسم اللي هتدخل بيه كل مرة</div><div class="error" id="suUserError"></div></div>
+<div class="field"><label>كلمة السر</label><input id="suPass" type="password" oninput="checkPassword()"><div class="hint">من 8 لـ 20 حرف، ولازم فيها حرف كبير وحرف صغير ورقم ورمز زي @ أو # أو $</div><div class="strengthBg"><div id="strengthBar"></div></div><div class="hint" id="strengthText">قوة كلمة السر: لسه مكتبتش حاجة</div><div class="error" id="suPassError"></div></div>
+<div class="field"><label>تأكيد كلمة السر</label><input id="suPass2" type="password" oninput="checkConfirm()"><div class="hint">لازم تبقى مطابقة لكلمة السر اللي فوق بالحرف</div><div class="error" id="suPass2Error"></div></div>
+<button onclick="signup()">إنشاء الحساب</button>
+</div>
+<div id="loginBox" style="display:none">
+<div class="field"><label>اسم المستخدم الأساسي</label><input id="liUser"><div class="hint">نفس الاسم اللي عملت بيه الحساب، من غير مسافات</div></div>
+<div class="field"><label>كلمة السر</label><input id="liPass" type="password"><div class="hint">من 8 لـ 20 حرف، وخلي بالك الحروف الكبيرة بتفرق</div><div class="error" id="liError"></div></div>
+<button onclick="login()">تسجيل الدخول</button>
+</div>
+<button class="secondary" onclick="logout()">تسجيل خروج</button>
+<button class="secondary" onclick="closeModal('accountModal')">إغلاق</button>
+</div></div>
+<div class="modal" id="ownersModal"><div class="modalBox">
+<h2>أصحاب الموقع</h2>
+<p>احنا عملنا الموقع ده عشان نساعد أصحاب المشاريع المنزلية يسعّروا منتجاتهم بعدل، من غير خسارة ومن غير مبالغة.</p>
+<p><b>الطالبة:</b> همسة تامر سليم</p>
+<p><b>المساعدة:</b> ROZIE 🎀</p>
+<button class="secondary" onclick="closeModal('ownersModal')">إغلاق</button>
+</div></div>
+<div class="modal" id="supportModal"><div class="modalBox">
+<h2>الدعم</h2>
+<p>لو التسعير طلع غريب، أو الموقع علّق، أو عايز تقترح فكرة، اكتب رسالتك وهنفتح لك واتساب الدعم بيها على طول:</p>
+<p><b>واتساب الدعم:</b> 01212477414</p>
+<label>اكتب رسالتك</label><textarea id="supportMsg" rows="4"></textarea>
+<div class="hint">اشرح المشكلة واكتب اسم المنتج والأرقام اللي دخلتها</div>
+<button class="teal" onclick="sendSupport()">إرسال على واتساب الدعم</button>
+<button class="secondary" onclick="closeModal('supportModal')">إغلاق</button>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+var SUPPORT_WHATSAPP="201212477414";
+function openModal(id){document.getElementById(id).style.display="block";}
+function closeModal(id){document.getElementById(id).style.display="none";}
+function showAuth(w){
+document.getElementById("signupBox").style.display=w==="signup"?"block":"none";
+document.getElementById("loginBox").style.display=w==="login"?"block":"none";
+document.getElementById("tabSignup").className=w==="signup"?"active":"";
+document.getElementById("tabLogin").className=w==="login"?"active":"";
+}
+function getUsers(){try{return JSON.parse(localStorage.getItem("pricingUsers")||"{}");}catch(e){return{};}}
+function setUsers(u){localStorage.setItem("pricingUsers",JSON.stringify(u));}
+function hashPass(user,pass){var s=user.toLowerCase()+"|"+pass+"|pricing",h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h)+s.charCodeAt(i);h=h&h;}return "h"+Math.abs(h);}
+function checkUsername(){
+var input=document.getElementById("suUser"),v=input.value.trim(),err=document.getElementById("suUserError");
+input.className="";err.innerHTML="";if(!v)return false;
+if(v.length<3||v.length>20){input.className="bad";err.innerHTML="اسم المستخدم لازم يبقى من 3 لـ 20 حرف";return false;}
+if(!/^[A-Za-z0-9_]+$/.test(v)){input.className="bad";err.innerHTML="حروف إنجليزي وأرقام و _ بس، من غير مسافات";return false;}
+if(getUsers()[v.toLowerCase()]){input.className="bad";err.innerHTML="⚠️ الاسم ده مستخدم مسبقًا، اختار اسم تاني";return false;}
+input.className="good";err.innerHTML="<span class='success'>الاسم ده متاح ✓</span>";return true;
+}
+function passwordScore(p){var s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/.test(p))s++;if(/[A-Z]/.test(p))s++;if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;return s;}
+function checkPassword(){
+var input=document.getElementById("suPass"),p=input.value,err=document.getElementById("suPassError"),bar=document.getElementById("strengthBar"),text=document.getElementById("strengthText"),score=passwordScore(p);
+bar.style.width=Math.min(100,score/6*100)+"%";bar.style.background=score<=2?"#f87171":(score<=4?"#f5c542":"#2dd4bf");
+text.innerHTML="قوة كلمة السر: "+(!p?"لسه مكتبتش حاجة":(score<=2?"ضعيفة":(score<=4?"متوسطة":"قوية ✓")));
+input.className="";err.innerHTML="";if(!p)return false;
+if(p.length<8||p.length>20){input.className="bad";err.innerHTML="كلمة السر لازم تبقى من 8 لـ 20 حرف";return false;}
+if(!/[a-z]/.test(p)||!/[A-Z]/.test(p)||!/[0-9]/.test(p)||!/[^A-Za-z0-9]/.test(p)){input.className="bad";err.innerHTML="لازم حرف كبير وصغير ورقم ورمز زي @ أو #";return false;}
+input.className="good";return true;
+}
+function checkConfirm(){
+var input=document.getElementById("suPass2"),err=document.getElementById("suPass2Error");
+input.className="";err.innerHTML="";if(!input.value)return false;
+if(input.value!==document.getElementById("suPass").value){input.className="bad";err.innerHTML="كلمة السر مش مطابقة للي فوق";return false;}
+input.className="good";err.innerHTML="<span class='success'>مطابقة ✓</span>";return true;
+}
+function currentUser(){return localStorage.getItem("pricingSession")||"";}
+function showHello(){var n=currentUser();document.getElementById("hello").innerHTML=n?("أهلاً، "+n):"";}
+function signup(){
+if(!checkUsername()||!checkPassword()||!checkConfirm()){alert("راجع الملاحظات الحمرا تحت الخانات");return;}
+var user=document.getElementById("suUser").value.trim(),users=getUsers();
+users[user.toLowerCase()]={username:user,passHash:hashPass(user,document.getElementById("suPass").value)};
+setUsers(users);localStorage.setItem("pricingSession",user);showHello();renderHistory();closeModal("accountModal");
+rozieSay("أهلاً بيك، حسابك بقى جاهز","happy");
+}
+function login(){
+var user=document.getElementById("liUser").value.trim(),err=document.getElementById("liError"),saved=getUsers()[user.toLowerCase()];
+if(!saved||saved.passHash!==hashPass(user,document.getElementById("liPass").value)){err.innerHTML="اسم المستخدم أو كلمة السر غلط";rozieSay("اسم المستخدم أو كلمة السر غلط، جرّب تاني","worried");return;}
+err.innerHTML="";localStorage.setItem("pricingSession",saved.username);showHello();renderHistory();closeModal("accountModal");
+rozieSay("أهلاً بيك تاني","happy");
+}
+function logout(){localStorage.removeItem("pricingSession");showHello();renderHistory();closeModal("accountModal");rozieSay("خرجت من حسابك، سجلك محفوظ لما ترجع","");}
+function sendSupport(){
+var msg=document.getElementById("supportMsg").value.trim();
+if(!msg){alert("اكتب الرسالة الأول");return;}
+window.open("https://wa.me/"+SUPPORT_WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
+}
+showHello();
+var rozieTimer=null,rozieVoiceOn=true,rozieTouched=false,rozieGreeted=false;
+document.addEventListener("pointerdown",function(){
+rozieTouched=true;
+if(!rozieGreeted){rozieGreeted=true;rozieSay("أهلاً، أنا ROZIE، يلا نسعّر منتجك","happy");}
+},{passive:true});
+var rozieAudio=document.getElementById("rozieVoice");
+var rozie_FILES=[];
+function rozieLineFor(text){
+if(text.indexOf("أهلاً، أنا ROZIE")>-1)return 0;
+if(text.indexOf("اسم حلو")>-1)return 1;
+if(text.indexOf("الخامات اللي دخلت")>-1)return 2;
+if(text.indexOf("التغليف بيفرق")>-1)return 3;
+if(text.indexOf("متحسبش وقتك ببلاش")>-1)return 4;
+if(text.indexOf("الهالك ده اللي بيبوظ")>-1)return 5;
+if(text.indexOf("الشحن ده اللي انت بتدفعه")>-1)return 6;
+if(text.indexOf("العمولة بتتاخد")>-1)return 7;
+if(text.indexOf("الإعلان على الطلب")>-1)return 8;
+if(text.indexOf("مصاريف الشهر كله")>-1)return 9;
+if(text.indexOf("هامشك ده مكسبك")>-1)return 10;
+if(text.indexOf("المنافس بيبيع بكام")>-1)return 11;
+if(text.indexOf("جرّب الخصم هنا")>-1)return 12;
+if(text.indexOf("الباقة بتخلي الزبون")>-1)return 13;
+if(text.indexOf("هتبيع كام في الشهر")>-1)return 14;
+if(text.indexOf("صفر؟ وقتك")>-1)return 15;
+if(text.indexOf("الهالك")>-1&&text.indexOf("بياكل مكسبك")>-1)return 16;
+if(text.indexOf("خصم")>-1&&text.indexOf("قبل ما تعلنه")>-1)return 17;
+if(text.indexOf("هامش قليل")>-1)return 18;
+if(text.indexOf("لسه خانة")>-1)return 19;
+if(text.indexOf("بالسالب")>-1)return 20;
+if(text.indexOf("مية في المية")>-1)return 21;
+if(text.indexOf("التكلفة صفر")>-1)return 22;
+if(text.indexOf("خطر")>-1)return 23;
+if(text.indexOf("الشهر لسه خسران")>-1)return 24;
+if(text.indexOf("أغلى من المنافس بكتير")>-1)return 25;
+if(text.indexOf("السعر ده كويس")>-1)return 26;
+if(text.indexOf("اسألني هنا")>-1)return 27;
+if(text.indexOf("اسألني أي حاجة")>-1)return 28;
+if(text.indexOf("احسب منتجك الأول")>-1)return 29;
+if(text.indexOf("بلاش الخصم ده")>-1)return 31;
+if(text.indexOf("خصم")>-1)return 30;
+if(text.indexOf("الزبون قال غالي")>-1||text.indexOf("غالي")>-1)return 32;
+if(text.indexOf("المنافس")>-1)return 33;
+if(text.indexOf("بتكسب")>-1||text.indexOf("مكسب")>-1)return 34;
+if(text.indexOf("نقطة تعادلك")>-1)return 35;
+if(text.indexOf("سعر الجملة")>-1)return 36;
+if(text.indexOf("الباقة سعرها")>-1)return 37;
+if(text.indexOf("حفظت")>-1)return 39;
+if(text.indexOf("مسحته من السجل")>-1)return 40;
+if(text.indexOf("مسحت السجل كله")>-1)return 41;
+if(text.indexOf("السجل فاضي")>-1)return 42;
+if(text.indexOf("نزّلت لك ملف إكسل")>-1)return 43;
+if(text.indexOf("نزّلت لك السجل")>-1)return 44;
+if(text.indexOf("الملف فاضي")>-1)return 45;
+if(text.indexOf("حسابك بقى جاهز")>-1)return 46;
+if(text.indexOf("أهلاً بيك تاني")>-1)return 47;
+if(text.indexOf("كلمة السر غلط")>-1)return 48;
+if(text.indexOf("خرجت من حسابك")>-1)return 49;
+if(text.indexOf("صوتي اشتغل")>-1)return 50;
+if(text.indexOf("هتكلم في الفقاعة")>-1)return 51;
+return 38;
+}
+function rozieSpeak(text){
+if(!rozieVoiceOn||!rozieTouched)return;
+var url=rozie_FILES[rozieLineFor(text)];
+if(!url)return;
+rozieAudio.pause();
+rozieAudio.src=url;
+rozieAudio.currentTime=0;
+rozieAudio.play().catch(function(){});
+}
+var rozieLoader=document.getElementById("rozieLoader");
+function rozieReady(){
+document.getElementById("loadFill").style.width="100%";
+document.getElementById("loadPct").innerHTML="100%";
+setTimeout(function(){rozieLoader.style.display="none";},400);
+}
+function rozieLoadVoice(){
+document.getElementById("loadFill").style.width="40%";
+document.getElementById("loadPct").innerHTML="40%";
+fetch("https://files.catbox.moe/gydbum.zip").then(function(r){return r.arrayBuffer();}).then(function(buf){
+document.getElementById("loadFill").style.width="70%";
+document.getElementById("loadPct").innerHTML="70%";
+return JSZip.loadAsync(buf);
+}).then(function(zip){
+var names=Object.keys(zip.files).filter(function(n){return !zip.files[n].dir&&/\.(mp3|wav|m4a)$/i.test(n);});
+names.sort(function(a,b){return a.localeCompare(b,undefined,{numeric:true});});
+return Promise.all(names.map(function(n){return zip.files[n].async("blob");}));
+}).then(function(blobs){
+rozie_FILES=blobs.map(function(b){return URL.createObjectURL(b);});
+rozieReady();
+}).catch(function(){
+document.getElementById("loadText").innerHTML="الصوت اتعطل، حدّث الصفحة";
+rozieReady();
+});
+}
+rozieLoadVoice();
+setTimeout(function(){if(rozieLoader.style.display!=="none")rozieReady();},20000);
+function togglerozieVoice(){
+rozieVoiceOn=!rozieVoiceOn;rozieTouched=true;
+document.getElementById("rozieVoiceBtn").innerHTML=rozieVoiceOn?"🔊 صوت ROZIE":"🔇 صوت ROZIE";
+if(!rozieVoiceOn){rozieAudio.pause();rozieSay("خلاص، هتكلم في الفقاعة بس","happy");return;}
+rozieSay("صوتي اشتغل، سامعني؟","happy");
+}
+function rozieSay(text,mood){
+var body=document.getElementById("rozieBody"),bubble=document.getElementById("rozieBubble");
+bubble.innerHTML=text;
+body.className=mood||"";
+body.classList.add("talking");
+clearTimeout(rozieTimer);
+rozieTimer=setTimeout(function(){body.classList.remove("talking");},2200);
+rozieSpeak(text);
+}
+function rozieClicked(){
+document.getElementById("rozieAskBox").scrollIntoView({behavior:"smooth",block:"center"});
+rozieSay("اسألني هنا، أعمل خصم؟ سعرك غالي؟ أنا هجاوبك","happy");
+setTimeout(function(){document.getElementById("rozieQuestion").focus();},600);
+}
+document.addEventListener("mousemove",function(e){
+var body=document.getElementById("rozieBody"),r=body.getBoundingClientRect();
+var cx=r.left+r.width/2,cy=r.top+r.height/2;
+var dx=e.clientX-cx,dy=e.clientY-cy;
+var angle=Math.atan2(dy,dx);
+var px=Math.cos(angle)*4,py=Math.sin(angle)*4;
+var pupils=document.querySelectorAll(".roziePupil");
+for(var i=0;i<pupils.length;i++){pupils[i].style.transform="translate("+px+"px,"+py+"px)";}
+var turnY=Math.max(-30,Math.min(30,dx/17));
+var turnX=Math.max(-17,Math.min(17,-dy/23));
+body.style.transform="rotateY("+turnY+"deg) rotateX("+turnX+"deg)";
+});
+setInterval(function(){
+var body=document.getElementById("rozieBody");
+body.classList.add("blink");
+setTimeout(function(){body.classList.remove("blink");},160);
+},3200);
+var current=null;
+function val(id){return document.getElementById(id).value.trim();}
+function num(id){return parseFloat(val(id))||0;}
+function money(x){return Number(x).toFixed(2)+" ج";}
+function setBar(bar,v,amount,max){document.getElementById(bar).style.width=(max?amount/max*100:0)+"%";document.getElementById(v).innerHTML=money(amount);}
+function rozieWatch(){
+var msgs={
+name:["اسم حلو، كمّل تكلفته بقى","happy"],
+raw:["دي الخامات اللي دخلت في القطعة بس، تمام؟",""],
+pack:["التغليف بيفرق في شكل المنتج وسعره","happy"],
+labor:["متحسبش وقتك ببلاش، حط له تمن","worried"],
+waste:["الهالك ده اللي بيبوظ ويرجع","surprised"],
+shipping:["الشحن ده اللي انت بتدفعه، مش الزبون",""],
+commission:["العمولة بتتاخد من سعر البيع، فاحسبها صح",""],
+adCost:["الإعلان على الطلب الواحد وقف عليك بكام؟",""],
+fixed:["دي مصاريف الشهر كله، مش القطعة",""],
+margin:["هامشك ده مكسبك فوق التكلفة",""],
+competitor:["المنافس بيبيع بكام؟ دي مهمة أوي","surprised"],
+discount:["جرّب الخصم هنا قبل ما تعلنه","surprised"],
+bundle:["الباقة بتخلي الزبون يشتري أكتر","happy"],
+monthlyQty:["هتبيع كام في الشهر؟ عشان مكسب الشهر",""]
+};
+for(var id in msgs){(function(id){
+var el=document.getElementById(id);
+el.addEventListener("focus",function(){rozieSay(msgs[id][0],msgs[id][1]);});
+el.addEventListener("change",function(){
+if(id==="labor"&&num(id)===0)rozieSay("صفر؟ وقتك مش ببلاش يا بطل","worried");
+else if(id==="waste"&&num(id)>15)rozieSay("الهالك "+num(id)+" في المية عالي، ده بياكل مكسبك","worried");
+else if(id==="discount"&&num(id)>=30)rozieSay("خصم "+num(id)+" في المية؟ احسب الأول قبل ما تعلنه","surprised");
+else if(id==="margin"&&num(id)<20&&val(id)!=="")rozieSay("هامش قليل، أي غلاء هياكله","worried");
+});
+})(id);}
+}
+rozieWatch();
+function calc(){
+var err=document.getElementById("formError");err.innerHTML="";
+var required=[["name","اسم المنتج"],["raw","تكلفة الخامات"],["pack","تكلفة التغليف"],["labor","تكلفة الوقت"],["waste","نسبة الهالك"],["shipping","الشحن"],["commission","عمولة المنصة"],["adCost","تكلفة الإعلان"],["fixed","المصاريف الثابتة"],["margin","هامش الربح"],["competitor","سعر المنافس"],["discount","الخصم"],["bundle","عدد قطع الباقة"],["monthlyQty","عدد قطع الشهر"]];
+for(var i=0;i<required.length;i++){
+var id=required[i][0];
+if(val(id)===""){err.innerHTML="⚠️ املا خانة "+required[i][1]+" الأول، ولو مفيش اكتب 0";document.getElementById(id).focus();rozieSay("لسه خانة "+required[i][1]+" فاضية، املاها ولو مفيش اكتب صفر","worried");return null;}
+if(id!=="name"&&num(id)<0){err.innerHTML="⚠️ خانة "+required[i][1]+" مينفعش تبقى بالسالب";document.getElementById(id).focus();rozieSay("رقم بالسالب؟ لا كده غلط","surprised");return null;}
+}
+if(num("waste")>=100||num("commission")>=100||num("discount")>=100){err.innerHTML="⚠️ النسب لازم تبقى أقل من 100%";rozieSay("النسبة مينفعش تبقى مية في المية أو أكتر","worried");return null;}
+var base=num("raw")+num("pack")+num("labor");
+if(base<=0){err.innerHTML="⚠️ تكلفة الخامات والتغليف والوقت لازم تبقى أكبر من صفر";rozieSay("التكلفة صفر؟ كده مفيش منتج أصلاً","surprised");return null;}
+var wasteCost=base/(1-num("waste")/100);
+var unit=wasteCost+num("shipping")+num("adCost");
+var commission=num("commission")/100,margin=num("margin")/100;
+var solo=unit*(1+margin)/(1-commission);
+var minPrice=unit/(1-commission);
+var bundleSize=Math.max(2,num("bundle"));
+var bundleTotal=solo*bundleSize*0.90,bundleUnit=bundleTotal/bundleSize;
+var wholesale=unit*(1+Math.max(0.12,margin*0.55))/(1-commission);
+var profit=solo*(1-commission)-unit;
+var breakEven=profit>0?num("fixed")/profit:0;
+var monthlyProfit=profit*num("monthlyQty")-num("fixed");
+var discounted=solo*(1-num("discount")/100);
+var discountedProfit=discounted*(1-commission)-unit;
+var competitor=num("competitor");
+document.getElementById("reportTitle").innerHTML="نتيجة تسعير: "+val("name");
+document.getElementById("rUnit").innerHTML=money(unit);
+document.getElementById("rSolo").innerHTML=money(solo);
+document.getElementById("rMin").innerHTML=money(minPrice);
+document.getElementById("rBundle").innerHTML=money(bundleTotal);
+document.getElementById("rWholesale").innerHTML=money(wholesale);
+document.getElementById("rProfit").innerHTML=money(profit);
+document.getElementById("rBreak").innerHTML=breakEven.toFixed(1)+" قطعة";
+document.getElementById("rMonthly").innerHTML=money(monthlyProfit);
+document.getElementById("rMonthly").className=monthlyProfit>=0?"tealText":"redText";
+var verdict=document.getElementById("rVerdict");
+if(profit<=0){verdict.innerHTML="🔴 خطر: السعر ده بيخسرك في كل قطعة، ارفع هامش الربح أو قلل التكلفة.";rozieSay("خطر، السعر ده بيخسرك في كل قطعة","worried");}
+else if(monthlyProfit<0){verdict.innerHTML="🟠 ضعيف: بتكسب في القطعة، بس مبيعات الشهر مش مغطية مصاريفك الثابتة، محتاج تبيع "+breakEven.toFixed(0)+" قطعة على الأقل.";rozieSay("بتكسب في القطعة بس الشهر لسه خسران، محتاج "+Math.ceil(breakEven)+" قطعة","worried");}
+else if(competitor>0&&solo>competitor*1.25){verdict.innerHTML="🟠 السعر مربح، بس أغلى من المنافس بأكتر من 25%، لازم جودتك أو تغليفك يبرروا الفرق.";rozieSay("سعرك "+Math.round(solo)+" جنيه وأغلى من المنافس بكتير، برر الفرق","surprised");}
+else{verdict.innerHTML="🟢 السعر ده كويس: بيغطي تكلفتك الحقيقية ومصاريفك وبيسيب لك ربح، وأوعى تنزل عن "+money(minPrice)+".";rozieSay("السعر ده كويس، بيع بـ "+Math.round(solo)+" جنيه وأوعى تنزل عن "+Math.round(minPrice),"happy");}
+var tips=[];
+if(num("labor")===0)tips.push("انت حاسب وقتك بصفر، وده أكبر غلطة، حط تمن لساعات شغلك.");
+if(num("waste")>15)tips.push("الهالك عندك عالي، لو قللته هتكسب أكتر من غير ما ترفع السعر.");
+if(num("shipping")>profit&&profit>0)tips.push("الشحن بياكل أكتر من ربح القطعة، جرّب تخلي الشحن على الزبون أو تزود حد أدنى للطلب.");
+if(num("adCost")>profit&&profit>0)tips.push("تكلفة الإعلان على الطلب أعلى من ربحك، الإعلان كده بيخسرك.");
+if(competitor>0&&solo<competitor*0.85)tips.push("سعرك أرخص من المنافس بكتير، ممكن ترفعه شوية وتكسب أكتر من غير ما تخسر زباين.");
+if(competitor>0&&solo>competitor*1.25)tips.push("سعرك أعلى من السوق، ركّز على التغليف والتصوير عشان تبرر الفرق، أو قلل الهامش شوية.");
+if(num("margin")<20)tips.push("هامش ربحك قليل، أي زيادة في الخامات هتاكله، جرّب 30% على الأقل.");
+if(monthlyProfit<0&&profit>0)tips.push("عشان تكسب آخر الشهر محتاج تبيع "+Math.ceil(breakEven)+" قطعة على الأقل، أو تقلل مصاريفك الثابتة.");
+if(discountedProfit<=0)tips.push("بلاش الخصم اللي انت مجربه ده، بينزلك تحت الحد الأدنى.");
+if(!tips.length)tips.push("أرقامك متوازنة، جرّب تزود الباقة لأنها بترفع قيمة الطلب من غير تكلفة إعلان جديدة.");
+var note=document.getElementById("rNote"),parts=[];
+parts.push("<b>التكلفة اتحسبت ازاي:</b> خامات وتغليف ووقت "+money(base)+"، بعد الهالك "+money(wasteCost)+"، زائد شحن وإعلان يبقى "+money(unit)+".");
+if(competitor>0){var diff=(solo-competitor)/competitor*100;parts.push("<b>المنافس:</b> بيبيع بـ "+money(competitor)+"، وسعرك "+(diff>=0?"أغلى":"أرخص")+" منه بـ "+Math.abs(diff).toFixed(1)+"%.");}
+if(discountedProfit>0){parts.push("<b>الخصم:</b> خصم "+num("discount")+"% ينزل السعر إلى "+money(discounted)+"، ولازم تبيع <b>"+(profit/discountedProfit).toFixed(2)+" ضعف</b> الكمية عشان تعوض نفس الربح.");}
+else{parts.push("<b>تحذير الخصم:</b> خصم "+num("discount")+"% ينزل السعر إلى "+money(discounted)+"، وده تحت الحد الأدنى "+money(minPrice)+"، يعني خسارة.");}
+parts.push("<b>الشهر:</b> لو بعت "+num("monthlyQty")+" قطعة، صافي مكسبك بعد المصاريف الثابتة "+money(monthlyProfit)+".");
+parts.push("<b>ROZIE بتقولك:</b><br>• "+tips.join("<br>• "));
+note.className=discountedProfit>0?"note":"note warn";
+note.innerHTML=parts.join("<br>");
+var max=Math.max(unit,minPrice,wholesale,solo);
+setBar("bUnit","vUnit",unit,max);setBar("bMin","vMin",minPrice,max);setBar("bWholesale","vWholesale",wholesale,max);setBar("bSolo","vSolo",solo,max);
+current={name:val("name"),unit:unit,solo:solo,minPrice:minPrice,bundle:bundleTotal,bundleUnit:bundleUnit,wholesale:wholesale,profit:profit,breakEven:breakEven,monthlyProfit:monthlyProfit,competitor:competitor,discount:num("discount"),discounted:discounted,discountedProfit:discountedProfit};
+return current;
+}
+function askrozie(){
+var box=document.getElementById("rozieAnswer"),q=val("rozieQuestion");
+box.style.display="block";
+if(!q){box.innerHTML="اكتب سؤالك الأول، زي: أعمل خصم؟";rozieSay("اسألني أي حاجة عن سعرك","happy");return;}
+var p=current||calc();
+if(!p){box.innerHTML="احسب منتجك الأول عشان أرد عليك على حسب أرقامك.";return;}
+var answer="",mood="happy";
+if(q.indexOf("خصم")>-1){
+if(p.discountedProfit>0){answer="خصم "+p.discount+"% هينزل سعرك لـ "+money(p.discounted)+" ولسه هتكسب "+money(p.discountedProfit)+" في القطعة، بس لازم تبيع "+(p.profit/p.discountedProfit).toFixed(2)+" ضعف الكمية عشان تعوض نفس الربح. لو الخصم هيجيب زباين جداد اعمله، لو لا بلاش.";}
+else{answer="لا، بلاش الخصم ده، هينزلك لـ "+money(p.discounted)+" وده تحت الحد الأدنى "+money(p.minPrice)+" يعني خسارة في كل قطعة.";mood="worried";}
+}
+else if(q.indexOf("غالي")>-1||q.indexOf("منافس")>-1||q.indexOf("سوق")>-1){
+if(p.competitor>0){answer="سعرك "+money(p.solo)+" والمنافس "+money(p.competitor)+"، يعني انت "+(p.solo>=p.competitor?"أغلى":"أرخص")+" منه بـ "+Math.abs((p.solo-p.competitor)/p.competitor*100).toFixed(1)+"%. "+(p.solo>p.competitor*1.25?"الفرق كبير، برره بجودة وتغليف أو قلل الهامش.":"الفرق معقول والسعر في السوق.");mood=p.solo>p.competitor*1.25?"surprised":"happy";}
+else{answer="انت مدخلتش سعر منافس، اكتبه في خانته واحسب تاني وأنا أقارن لك.";mood="surprised";}
+}
+else if(q.indexOf("اكسب")>-1||q.indexOf("أكسب")>-1||q.indexOf("ربح")>-1||q.indexOf("شهر")>-1){
+answer="بتكسب "+money(p.profit)+" صافي في القطعة، ولو بعت اللي انت متوقعه هتكسب "+money(p.monthlyProfit)+" آخر الشهر بعد مصاريفك الثابتة، ونقطة تعادلك "+p.breakEven.toFixed(0)+" قطعة.";
+mood=p.monthlyProfit>=0?"happy":"worried";
+}
+else if(q.indexOf("جملة")>-1){
+answer="سعر الجملة المناسب "+money(p.wholesale)+"، أقل من الفردي "+money(p.solo)+" ولسه بيكسبك، وأوعى تنزل في الجملة عن "+money(p.minPrice)+".";
+}
+else if(q.indexOf("باقة")>-1){
+answer="الباقة سعرها "+money(p.bundle)+"، والقطعة فيها واقفة على الزبون بـ "+money(p.bundleUnit)+"، دي حلوة عشان بتزود قيمة الطلب.";
+}
+else{
+answer="على حسب أرقامك: سعرك "+money(p.solo)+"، ربحك "+money(p.profit)+" في القطعة، وأوعى تنزل عن "+money(p.minPrice)+". اسألني عن الخصم أو المنافس أو الجملة أو مكسب الشهر وأنا أجاوبك بالتفصيل.";
+}
+box.innerHTML="<b>ROZIE:</b> "+answer;
+rozieSay(answer.length>110?answer.slice(0,110):answer,mood);
+}
+function downloadTemplate(){
+var csv="\uFEFFاسم المنتج,الخامات,التغليف,الوقت,الهالك %,الشحن,العمولة %,الإعلان,مصاريف ثابتة,هامش الربح %,سعر المنافس,الخصم %,قطع الباقة,قطع الشهر\n";
+csv+="بوكس هدايا,50,10,15,10,20,5,10,1500,35,120,15,3,100\n";
+var a=document.createElement("a"),blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+a.href=URL.createObjectURL(blob);a.download="pricing_template.csv";a.click();
+rozieSay("نزّلت لك ملف إكسل، املاه وارفعه تاني هنا","happy");
+}
+function importTemplate(input){
+var file=input.files[0];if(!file)return;
+var reader=new FileReader();
+reader.onload=function(){
+var lines=reader.result.replace("\uFEFF","").trim().split("\n");
+if(lines.length<2){alert("الملف فاضي، املا صف الأرقام الأول");rozieSay("الملف فاضي، املا صف الأرقام الأول","worried");return;}
+var v=lines[1].split(",");
+var ids=["name","raw","pack","labor","waste","shipping","commission","adCost","fixed","margin","competitor","discount","bundle","monthlyQty"];
+for(var i=0;i<ids.length;i++){if(v[i]!==undefined)document.getElementById(ids[i]).value=v[i].trim();}
+calc();
+};
+reader.readAsText(file);
+}
+function historyKey(){var u=currentUser();return u?("pricingHistory_"+u.toLowerCase()):"pricingHistory_guest";}
+function getHistory(){try{return JSON.parse(localStorage.getItem(historyKey())||"[]");}catch(e){return[];}}
+function setHistory(list){localStorage.setItem(historyKey(),JSON.stringify(list));}
+function renderHistory(){
+var list=getHistory(),body=document.getElementById("historyBody");body.innerHTML="";
+document.getElementById("historyCount").innerHTML=list.length?("("+list.length+")"):"";
+document.getElementById("historyOwner").innerHTML=currentUser()?("دي منتجات حساب "+currentUser()+" بس"):"انت داخل كضيف، اعمل حساب عشان سجلك يبقى بتاعك لوحدك";
+document.getElementById("historyEmpty").style.display=list.length?"none":"block";
+for(var i=0;i<list.length;i++){var p=list[i],tr=document.createElement("tr");
+tr.innerHTML="<td><b>"+p.name+"</b></td><td>"+money(p.unit)+"</td><td>"+money(p.solo)+"</td><td>"+money(p.minPrice||p.unit)+"</td><td>"+money(p.bundle)+"</td><td>"+money(p.wholesale)+"</td><td>"+money(p.profit)+"</td><td>"+money(p.monthlyProfit||0)+"</td><td><button class='del' onclick='deleteProduct("+i+")'>مسح</button></td>";
+body.appendChild(tr);}
+}
+function saveToHistory(){var p=calc();if(!p)return;var list=getHistory();list.unshift(p);setHistory(list);renderHistory();rozieSay("حفظت "+p.name+" في سجلك","happy");}
+function deleteProduct(i){var list=getHistory();list.splice(i,1);setHistory(list);renderHistory();rozieSay("مسحته من السجل","");}
+function clearHistory(){if(!getHistory().length){rozieSay("السجل فاضي أصلًا","surprised");return;}if(confirm("متأكد إنك عايز تمسح سجلك كله؟")){setHistory([]);renderHistory();rozieSay("مسحت السجل كله","worried");}}
+function downloadHistory(){
+var list=getHistory();if(!list.length){rozieSay("احفظ منتج في السجل الأول","worried");return;}
+var csv="\uFEFFالمنتج,التكلفة,الفردي,الحد الأدنى,الباقة,الجملة,ربح القطعة,نقطة التعادل,مكسب الشهر\n";
+for(var i=0;i<list.length;i++){var p=list[i];csv+=p.name+","+p.unit.toFixed(2)+","+p.solo.toFixed(2)+","+(p.minPrice||p.unit).toFixed(2)+","+p.bundle.toFixed(2)+","+p.wholesale.toFixed(2)+","+p.profit.toFixed(2)+","+p.breakEven.toFixed(1)+","+(p.monthlyProfit||0).toFixed(2)+"\n";}
+var a=document.createElement("a"),blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+a.href=URL.createObjectURL(blob);a.download="pricing_history.csv";a.click();
+rozieSay("نزّلت لك السجل كله إكسل","happy");
+}
+renderHistory();
+</script>
+</body>
+</html>
