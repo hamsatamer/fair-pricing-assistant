@@ -422,7 +422,7 @@ setTimeout(function(){rozieLoader.style.display="none";},400);
 function rozieLoadVoice(){
 document.getElementById("loadFill").style.width="40%";
 document.getElementById("loadPct").innerHTML="40%";
-fetch("https://files.catbox.moe/gydbum.zip").then(function(r){return r.arrayBuffer();}).then(function(buf){
+fetch("DOC-20270102-WA0059.zip")
 document.getElementById("loadFill").style.width="70%";
 document.getElementById("loadPct").innerHTML="70%";
 return JSZip.loadAsync(buf);
